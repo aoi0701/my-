@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot Hỗ Trợ Học Tập</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+
+
+
+  </style>
+</head>
+<body>
+  <div id="chat-container">
+    <div id="chat-header">
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="Bot">
+      Chatbot Học Tập
+    </div>
+    <div id="chat-box"></div>
+    <div id="input-area">
+      <!-- input ẩn để chọn file -->
+      <input type="file" id="fileInput" style="display:none;" onchange="sendFile(event)">
+      <!-- nút upload -->
+      <button id="uploadBtn" onclick="document.getElementById('fileInput').click()">+</button>
+      <input type="text" id="userInput" placeholder="Nhập tin nhắn..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+      <button id="sendBtn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage("user", message);
+      input.value = "";
+
+      // Bot phản hồi
+      let reply = "Xin lỗi, mình chưa hiểu ý bạn.";
+      if (message.toLowerCase().includes("chào")) reply = "Chào bạn 👋, mình là chatbot hỗ trợ học tập!";
+      else if (message.toLowerCase().includes("sql")) reply = "SQL là ngôn ngữ truy vấn cơ sở dữ liệu, giúp bạn lấy dữ liệu từ bảng.";
+      else if (message.toLowerCase().includes("ai")) reply = "AI (Artificial Intelligence) là trí tuệ nhân tạo, giúp máy tính bắt chước tư duy con người.";
+      else if (message.toLowerCase().includes("toán")) reply = "Toán học là nền tảng của khoa học, bạn muốn mình giải thích phần nào?";
+      else if (message.toLowerCase().includes("bye")) reply = "Tạm biệt 👋, chúc bạn học tốt!";
+
+      setTimeout(() => addMessage("bot", reply), 500);
+    }
+
+    function addMessage(sender, text) {
+      const chatBox = document.getElementById("chat-box");
+
+      const row = document.createElement("div");
+      row.className = "message-row " + sender;
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar " + sender;
+      avatar.textContent = sender === "user" ? "U" : "B";
+
+      const msg = document.createElement("div");
+      msg.className = "message";
+      msg.textContent = text;
+
+      if (sender === "user") {
+        row.appendChild(msg);
+        row.appendChild(avatar);
+      } else {
+        row.appendChild(avatar);
+        row.appendChild(msg);
+      }
+
+      chatBox.appendChild(row);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    
+  </script>
+
+  <script>
+    function sendFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      // Hiển thị tên file trong khung chat
+      addMessage("user", "📎 Đã chọn file: " + file.name);
+
+      // Nếu muốn đọc nội dung file (ví dụ text)
+      if (file.type.startsWith("text/")) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          addMessage("bot", "Nội dung file:\n" + e.target.result.substring(0, 200) + "...");
+        };
+        reader.readAsText(file);
+      } else {
+        addMessage("bot", "File này không phải file văn bản, chỉ hiển thị tên.");
+      }
+    }
+  </script>
+</body>
+</html>

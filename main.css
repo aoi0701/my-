@@ -1,0 +1,170 @@
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  #chat-container {
+    width: 420px;
+    height: 600px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Header */
+  #chat-header {
+    background: linear-gradient(90deg, #4a90e2, #357ab7);
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  #chat-header img {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Khung chat */
+  #chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f7f9fc;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Dòng tin nhắn */
+  .message-row {
+    display: flex;
+    align-items: flex-end;
+    margin: 10px 0;
+  }
+
+  .message {
+    padding: 12px 16px;
+    border-radius: 18px;
+    line-height: 1.4;
+    max-width: 70%;
+    font-size: 15px;
+    word-wrap: break-word;
+  }
+
+  /* Avatar */
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    margin: 0 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: white;
+  }
+
+  /* User */
+  .user-row {
+    justify-content: flex-end;
+  }
+  .user .message {
+    background: #d1ffd6;
+    border-bottom-right-radius: 5px;
+    margin-left: auto;
+  }
+  .user .avatar {
+    background: #4a90e2;
+  }
+
+  /* Bot */
+  .bot .message {
+    background: #e6eaff;
+    border-bottom-left-radius: 5px;
+  }
+  .bot .avatar {
+    background: #ff9f43;
+  }
+
+  /* Input area */
+  #input-area {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border-top: 1px solid #ddd;
+    background: #fff;
+  }
+
+  /* Upload button */
+  #uploadBtn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #eee;
+    color: #333;
+    font-size: 22px;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  #uploadBtn:hover {
+    background: #ddd;
+  }
+
+  /* User input */
+  #userInput {
+    flex: 1;
+    padding: 10px 12px 10px 15px; /* padding-left chừa chỗ cho dấu + */
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    outline: none;
+    font-size: 14px;
+    position: relative;
+  }
+
+  /* Dấu + bên trong input */
+  #userInput::before {
+    content: "+";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #666;
+    pointer-events: none;
+  }
+
+  /* Send button */
+  #sendBtn {
+    margin-left: 8px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #4a90e2;
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+  }
+  #sendBtn:hover {
+    background: #357ab7;
+  }

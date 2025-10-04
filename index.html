@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Học Tiếng Anh Online</title>
+  <link rel="stylesheet" href="sytle.css">
+  <style>
+
+  </style>
+</head>
+<body>
+  <header>🌍 Học Tiếng Anh Online</header>
+
+  <nav>
+    <a onclick="showAllVocab()">Từ vựng</a>
+    <a onclick="showGrammar()">Ngữ pháp</a>
+    <a onclick="alert('📘 Chức năng Bài tập đang được phát triển!')">Bài tập</a>
+    <a onclick="alert('📝 Chức năng Kiểm tra đang được phát triển!')">Kiểm tra</a>
+  </nav>
+
+  <main>
+    <!-- Danh sách bài học -->
+    <div class="lessons" id="lesson-list">
+      <h2>📚 Danh sách bài học</h2>
+      <div class="lesson-item" onclick="openLesson('lesson1')">Bài 1: Greetings (Chào hỏi)</div>
+      <div class="lesson-item" onclick="openLesson('lesson2')">Bài 2: Numbers (Số đếm)</div>
+      <div class="lesson-item" onclick="openLesson('lesson3')">Bài 3: Colors (Màu sắc)</div>
+      <div class="lesson-item" onclick="openLesson('lesson4')">Bài 4: Family (Gia đình)</div>
+      <div class="lesson-item" onclick="openLesson('lesson5')">Bài 5: Daily activities (Hoạt động hằng ngày)</div>
+    </div>
+
+    <!-- Nội dung hiển thị -->
+    <div class="lessons" id="lesson-content" style="display:none;">
+      <button id="backBtn" onclick="goBack()">⬅ Quay lại</button>
+      <h2 id="lesson-title"></h2>
+      <div id="lesson-body"></div>
+    </div>
+
+    <div class="sidebar">
+      <h3>📌 Ghi chú</h3>
+      <p>💡 Mỗi ngày học 5 từ vựng mới.</p>
+      <p>📖 Ôn lại ngữ pháp cũ.</p>
+      <p>✍️ Làm ít nhất 3 bài tập.</p>
+    </div>
+    
+  </main>
+
+  <script>
+    // Dữ liệu từ vựng
+    const lessons = {
+      lesson1: {
+        title: "Bài 1: Greetings (Chào hỏi)",
+        vocab: [
+          { en: "Hello", vn: "Xin chào" },
+          { en: "Good morning", vn: "Chào buổi sáng" },
+          { en: "Goodbye", vn: "Tạm biệt" }
+        ]
+      },
+      lesson2: {
+        title: "Bài 2: Numbers (Số đếm)",
+        vocab: [
+          { en: "One", vn: "Một" },
+          { en: "Two", vn: "Hai" },
+          { en: "Three", vn: "Ba" }
+        ]
+      },
+      lesson3: {
+        title: "Bài 3: Colors (Màu sắc)",
+        vocab: [
+          { en: "Red", vn: "Màu đỏ" },
+          { en: "Blue", vn: "Màu xanh dương" },
+          { en: "Green", vn: "Màu xanh lá cây" }
+        ]
+      },
+      lesson4: {
+        title: "Bài 4: Family (Gia đình)",
+        vocab: [
+          { en: "Father", vn: "Bố" },
+          { en: "Mother", vn: "Mẹ" },
+          { en: "Brother", vn: "Anh/em trai" },
+          { en: "Sister", vn: "Chị/em gái" }
+        ]
+      },
+      lesson5: {
+        title: "Bài 5: Daily activities (Hoạt động hằng ngày)",
+        vocab: [
+          { en: "Eat", vn: "Ăn" },
+          { en: "Sleep", vn: "Ngủ" },
+          { en: "Study", vn: "Học" },
+          { en: "Work", vn: "Làm việc" }
+        ]
+      }
+    };
+
+    // Dữ liệu ngữ pháp
+    const grammar = [
+      { title: "Thì hiện tại đơn (Present Simple)", desc: "Dùng để diễn tả thói quen, sự thật hiển nhiên." },
+      { title: "Thì hiện tại tiếp diễn (Present Continuous)", desc: "Dùng để diễn tả hành động đang xảy ra ngay lúc nói." },
+      { title: "Thì quá khứ đơn (Past Simple)", desc: "Dùng để diễn tả hành động đã xảy ra và kết thúc trong quá khứ." }
+    ];
+
+    function openLesson(key) {
+      document.getElementById("lesson-list").style.display = "none";
+      document.getElementById("lesson-content").style.display = "block";
+
+      document.getElementById("lesson-title").textContent = lessons[key].title;
+
+      let table = `<table><tr><th>English</th><th>Tiếng Việt</th></tr>`;
+      lessons[key].vocab.forEach(item => {
+        table += `<tr><td>${item.en}</td><td>${item.vn}</td></tr>`;
+      });
+      table += `</table>`;
+
+      document.getElementById("lesson-body").innerHTML = table;
+    }
+
+    function showAllVocab() {
+      document.getElementById("lesson-list").style.display = "none";
+      document.getElementById("lesson-content").style.display = "block";
+
+      document.getElementById("lesson-title").textContent = "📖 Tất cả Từ vựng";
+
+      let table = `<table><tr><th>English</th><th>Tiếng Việt</th></tr>`;
+      Object.values(lessons).forEach(lesson => {
+        lesson.vocab.forEach(item => {
+          table += `<tr><td>${item.en}</td><td>${item.vn}</td></tr>`;
+        });
+      });
+      table += `</table>`;
+
+      document.getElementById("lesson-body").innerHTML = table;
+    }
+
+    function showGrammar() {
+      document.getElementById("lesson-list").style.display = "none";
+      document.getElementById("lesson-content").style.display = "block";
+
+      document.getElementById("lesson-title").textContent = "📘 Ngữ pháp cơ bản";
+
+      let content = "<ul>";
+      grammar.forEach(g => {
+        content += `<li><b>${g.title}</b>: ${g.desc}</li>`;
+      });
+      content += "</ul>";
+
+      document.getElementById("lesson-body").innerHTML = content;
+    }
+
+    function goBack() {
+      document.getElementById("lesson-content").style.display = "none";
+      document.getElementById("lesson-list").style.display = "block";
+    }
+  </script>
+
+<body>
+  <!-- Nút chat -->
+  <button 
+    onclick="toggleChat()" 
+    style="
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1000;
+    ">💬</button>
+
+  <!-- Khung chatbot -->
+  <div id="chatframe" style="
+      display: none;
+      position: fixed;
+      bottom: 80px; /* cách nút chat 10px */
+      right: 20px;
+      width: 420px;
+      height: 600px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      z-index: 999;
+    ">
+    <iframe src="chatbot.html" style="width:100%; height:100%; border:none; border-radius:20px;"></iframe>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const chat = document.getElementById('chatframe');
+      chat.style.display = (chat.style.display === 'none' || chat.style.display === '') ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
